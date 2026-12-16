@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>日文學習：從零到 N5</title>
+<meta name="claude:search" content="A Japanese learning app in Traditional Chinese that takes a complete beginner to JLPT N5. Learners study hiragana and katakana with audio and finger tracing, N5 grammar lessons with examples, categorized vocabulary, numbers and counters, N5 kanji, and quizzes. Red rising-sun hero, clean white layout, bottom tab bar like a mobile app; works like Duolingo or a textbook such as Minna no Nihongo.">
+<meta name="theme-color" content="#e0402b">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#1b1b1f,#ececec);--mute:light-dark(#5f6168,#a4a7ae);--red:light-dark(#d93a25,#ff6b55);--ind:light-dark(#243f78,#93b2f2);--soft:light-dark(#f3f3f1,#1d2026);--line:light-dark(#e3e3df,#2c3038);--ok:light-dark(#1f8a4c,#5fd394);--bad:light-dark(#c62e2e,#ff7b7b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","Noto Sans JP",system-ui,sans-serif;overflow-x:clip;padding-bottom:76px}
+.jp,[lang=ja]{font-family:"Noto Sans JP","Noto Sans TC",sans-serif}
+h1,h2,h3{font-family:"Zen Maru Gothic","Noto Sans TC",sans-serif;line-height:1.15;margin:0 0 .4em}
+h2{font-size:clamp(28px,5vw,40px)}h3{font-size:20px}
+a{color:var(--ind)}button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--ind);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+.btn{border:0;border-radius:12px;padding:11px 18px;min-height:44px;background:var(--red);color:#fff;font-weight:700}
+.btn.alt{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;min-height:40px;white-space:nowrap}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px}
+.chips>*{flex:none}
+.note{color:var(--mute);font-size:14px}
+section.view{display:none;padding:28px 0 40px}section.view.on{display:block}
+.spk{border:0;background:none;color:var(--red);padding:4px 6px;min-width:36px;min-height:36px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 9px;text-decoration:none;color:var(--mute);font-size:12px}
+nav.tabs a b{font:700 20px/1 "Zen Maru Gothic","Noto Sans JP",sans-serif;color:var(--ink)}
+nav.tabs a.on{color:var(--red)}nav.tabs a.on b{color:var(--red)}
+@media(min-width:900px){nav.tabs{top:0;bottom:auto;border-top:0;border-bottom:1px solid var(--line);grid-template-columns:none;display:flex;justify-content:center;gap:6px}nav.tabs a{flex-direction:row;gap:8px;font-size:15px;padding:12px 14px}nav.tabs a b{font-size:17px}body{padding:58px 0 0}}
+</style>
+<nav class="tabs" id="tabs">
+<a href="#home"><b>家</b>首頁</a>
+<a href="#kana"><b>あ</b>五十音</a>
+<a href="#grammar"><b>文</b>文法</a>
+<a href="#vocab"><b>語</b>單字</a>
+<a href="#numbers"><b>数</b>數字</a>
+<a href="#kanji"><b>漢</b>漢字</a>
+<a href="#practice"><b>試</b>測驗</a>
+</nav>
+
+<!-- ========== HOME ========== -->
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center;padding:20px 0 30px}
+.hero h1{font-size:clamp(36px,6vw,56px);font-weight:900}
+.hero p{font-size:17px;color:var(--mute);max-width:34em}
+.sun{aspect-ratio:1;max-width:400px;width:100%;margin:0 auto;border-radius:50%;background:var(--red);display:grid;place-items:center;position:relative}
+.sun span{font:900 clamp(120px,22vw,220px)/1 "Zen Maru Gothic",sans-serif;color:#fff}
+.sun i{position:absolute;font:700 26px/1 "Zen Maru Gothic",sans-serif;color:var(--ink);font-style:normal}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.sun{max-width:260px;order:-1}}
+.path{display:grid;gap:10px;counter-reset:s}
+.step{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:16px;text-decoration:none;color:inherit;background:var(--bg)}
+.step .n{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--soft)}
+.step.done .n{background:var(--ok);color:#fff}
+.step strong{display:block;font-size:17px}.step small{color:var(--mute)}
+.bar{height:8px;border-radius:9px;background:var(--soft);overflow:hidden;width:110px}.bar i{display:block;height:100%;background:var(--red)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:26px 0}
+.stat{background:var(--soft);border-radius:16px;padding:16px}
+.stat b{display:block;font:900 32px/1.1 "Zen Maru Gothic",sans-serif}.stat span{color:var(--mute);font-size:14px}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.bar{width:70px}}
+.tips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
+.tips div{border-top:3px solid var(--ind);padding-top:12px}
+@media(max-width:800px){.tips{grid-template-columns:1fr}}
+</style>
+<section class="view" id="v-home"><div class="wrap">
+<div class="hero">
+<div>
+<h1>從零開始學日文，<br>一路學到 N5</h1>
+<p>不需要任何日文基礎。照著下面八個步驟，先學會五十音，再學文法、單字和漢字。每個日文字都可以點一下聽發音，進度會自動記在這台裝置上。</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#kana" style="text-decoration:none;display:inline-flex;align-items:center" id="goNext">開始第一課</a><a class="btn alt" href="#practice" style="text-decoration:none;display:inline-flex;align-items:center">做個小測驗</a></div>
+</div>
+<div class="sun" aria-hidden="true"><span>あ</span><i style="top:6%;left:-2%">か</i><i style="bottom:10%;left:2%">サ</i><i style="top:12%;right:0">日</i><i style="bottom:4%;right:12%">ん</i></div>
+</div>
+<div class="stats" id="stats"></div>
+<h2>學習路線</h2>
+<p class="note">建議每天 20–30 分鐘。一般人大約 3–6 個月可以達到 N5 程度（約 100 個漢字、800 個單字、基本文法）。</p>
+<div class="path" id="path"></div>
+<div class="tips">
+<div><h3>先把五十音背熟</h3><p>平假名是一切的基礎，大約 1–2 週可以背完。每天用「測驗」複習，直到看到字能立刻唸出來，再進入文法。</p></div>
+<div><h3>大聲唸出來</h3><p>點 ▶ 聽發音，再跟著唸。日文的母音只有五個（a i u e o），比中文和英文都單純，發音不難。</p></div>
+<div><h3>用例句記文法</h3><p>每個文法點都附例句。先理解句型，再把例句抄一次、唸三次，比死背規則有效得多。</p></div>
+</div>
+</div></section>
+
+<!-- ========== KANA ========== -->
+<style>
+.kgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;max-width:620px}
+.kgrid.y{grid-template-columns:repeat(3,minmax(0,1fr));max-width:380px}
+.kc{border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:10px 4px 8px;text-align:center;min-height:76px}
+.kc b{display:block;font:700 34px/1.1 "Noto Sans JP",sans-serif}.kc small{color:var(--mute);font-size:14px}
+.kc.e{visibility:hidden}
+.kc:hover{border-color:var(--red)}
+.kgroup{margin:26px 0}
+.explain{background:var(--soft);border-radius:16px;padding:16px 18px;max-width:760px;margin:14px 0}
+.explain p{margin:.4em 0}
+</style>
+<section class="view" id="v-kana"><div class="wrap">
+<h2>五十音（假名）</h2>
+<p>日文用三種文字：<b>平假名</b>（寫日本本來的詞和文法字尾）、<b>片假名</b>（寫外來語，例如コーヒー咖啡）、<b>漢字</b>。先學平假名，再學片假名。點任何一個字可以聽發音、練習描寫。</p>
+<div class="chips" id="kanaTabs"></div>
+<div id="kanaBody"></div>
+</div></section>
+
+<!-- ========== GRAMMAR ========== -->
+<style>
+.glist{display:grid;gap:12px}
+details.g{border:1px solid var(--line);border-radius:16px;background:var(--bg)}
+details.g summary{list-style:none;display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 16px;cursor:pointer}
+details.g summary::-webkit-details-marker{display:none}
+details.g summary .n{width:40px;height:40px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-weight:700}
+details.g.done summary .n{background:var(--ok);color:#fff}
+details.g summary strong{font-size:17px}details.g summary small{display:block;color:var(--mute)}
+.gbody{padding:0 16px 16px}
+.pat{font:700 18px/1.5 "Noto Sans JP",sans-serif;background:var(--soft);border-left:4px solid var(--red);padding:10px 14px;border-radius:8px;margin:6px 0 12px}
+.ex{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 6px;align-items:start;padding:8px 0;border-top:1px dashed var(--line)}
+.ex .j{font:500 18px/1.5 "Noto Sans JP",sans-serif}.ex .z{grid-column:2;color:var(--mute)}
+.lvl{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--mute)}
+</style>
+<section class="view" id="v-grammar"><div class="wrap">
+<h2>N5 文法</h2>
+<p>依照學習順序排列，從最簡單的「我是～」開始。讀完一課就按「學會了」，首頁會顯示進度。例句可以點 ▶ 聽發音。</p>
+<div class="chips" id="gTabs"></div>
+<div class="glist" id="gList"></div>
+</div></section>
+
+<!-- ========== VOCAB ========== -->
+<style>
+.vtools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
+.vtools input{font-size:16px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);flex:1 1 220px;min-height:44px}
+.vlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.vc{border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;background:var(--bg)}
+.vc .k{font:700 21px/1.3 "Noto Sans JP",sans-serif}.vc .r{font:15px/1.3 "Noto Sans JP",sans-serif;color:var(--mute)}
+.vc .m{grid-column:1/-1}.vc .tag{font-size:12px;color:var(--ind)}
+.vc.known{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 7%,var(--bg))}
+.vc .acts{grid-row:1/3;grid-column:2;display:flex;flex-direction:column;align-items:flex-end}
+.knowb{border:1px solid var(--line);background:none;border-radius:8px;font-size:12px;padding:4px 8px;min-height:32px}
+.vc.known .knowb{background:var(--ok);color:#fff;border-color:var(--ok)}
+.hide-zh .vc .m{filter:blur(6px)}.hide-zh .vc .m:hover,.hide-zh .vc .m:active{filter:none}
+</style>
+<section class="view" id="v-vocab"><div class="wrap">
+<h2>N5 單字</h2>
+<p>依主題分類。點日文聽發音，記住了就按「記住」。想自我測驗可以開「遮住中文」，用手指點一下中文才會顯示。動詞標示了 <b>第1類／第2類／第3類</b>，文法課會用到。</p>
+<div class="chips" id="vTabs"></div>
+<div class="vtools"><input id="vq" type="search" placeholder="搜尋日文、假名或中文…"><button class="chip" id="vHide">遮住中文</button><button class="chip" id="vUnk">只看未記住</button></div>
+<p class="note" id="vCount"></p>
+<div class="vlist" id="vList"></div>
+</div></section>
+
+<!-- ========== NUMBERS ========== -->
+<style>
+.ngrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+.nbox{border:1px solid var(--line);border-radius:16px;padding:16px}
+.nbox table{width:100%;border-collapse:collapse}
+.nbox td{padding:7px 4px;border-top:1px solid var(--line);vertical-align:top}
+.nbox td:first-child{width:4.5em;color:var(--mute)}
+.nbox td.j{font:500 17px/1.4 "Noto Sans JP",sans-serif}
+.irr{color:var(--red);font-weight:700}
+</style>
+<section class="view" id="v-numbers"><div class="wrap">
+<h2>數字、時間與量詞</h2>
+<p>N5 考試很常考數字的讀法。<span class="irr">紅字</span>是不規則、要特別記的讀法。</p>
+<div class="ngrid" id="nGrid"></div>
+</div></section>
+
+<!-- ========== KANJI ========== -->
+<style>
+.kjgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.kj{border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:8px 4px;text-align:center}
+.kj b{display:block;font:700 34px/1.2 "Noto Sans JP",sans-serif}.kj small{color:var(--mute);font-size:13px}
+.kj.known{border-color:var(--ok)}
+</style>
+<section class="view" id="v-kanji"><div class="wrap">
+<h2>N5 漢字</h2>
+<p>N5 約需認得 100 個漢字。日文漢字有兩種讀法：<b>音讀</b>（片假名標示，源自中文發音，多用在複合詞，例如 学生 がくせい）和<b>訓讀</b>（平假名標示，日本本來的讀法，多用在單獨使用時，例如 山 やま）。點字看詳細說明。</p>
+<div class="chips" id="kjTabs"></div>
+<div class="kjgrid" id="kjGrid"></div>
+</div></section>
+
+<!-- ========== PRACTICE ========== -->
+<style>
+.modes{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.mode{border:1px solid var(--line);border-radius:16px;padding:16px;text-align:left;background:var(--bg)}
+.mode b{display:block;font-size:18px}.mode span{color:var(--mute);font-size:14px}
+.quiz{max-width:620px;margin:0 auto;text-align:center}
+.qq{font:700 clamp(48px,12vw,84px)/1.2 "Noto Sans JP",sans-serif;margin:16px 0 4px;overflow-wrap:anywhere}
+.qq.sm{font-size:clamp(26px,6vw,38px)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px 0}
+.opt{border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:14px 8px;min-height:60px;font-size:19px}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--bg))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 15%,var(--bg))}
+.qbar{height:8px;background:var(--soft);border-radius:9px;overflow:hidden}.qbar i{display:block;height:100%;background:var(--red);transition:width .3s}
+</style>
+<section class="view" id="v-practice"><div class="wrap">
+<h2>測驗</h2>
+<div id="pArea"></div>
+</div></section>
+
+<!-- ========== MODAL ========== -->
+<style>
+.ov{position:fixed;inset:0;background:rgb(0 0 0/.45);display:none;place-items:center;z-index:50;padding:16px}
+.ov.on{display:grid}
+.md{background:var(--bg);border-radius:20px;max-width:460px;width:100%;max-height:92vh;overflow:auto;padding:20px;position:relative}
+.md .x{position:absolute;top:8px;right:8px;border:0;background:var(--soft);border-radius:50%;width:40px;height:40px}
+.big{font:700 76px/1.1 "Noto Sans JP",sans-serif;text-align:center}
+canvas.tr{width:100%;aspect-ratio:1;border:2px dashed var(--line);border-radius:16px;touch-action:none;background:var(--bg);display:block}
+</style>
+<div class="ov" id="ov"><div class="md" role="dialog" aria-modal="true"><button class="x" id="ovX" aria-label="關閉">✕</button><div id="ovBody"></div></div></div>
+
+<script>
+{
+/* ---------- storage & helpers ---------- */
+const KEY='nihongo-n5-v1';
+let S={g:{},v:{},kj:{},best:{},kana:0};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s)S=Object.assign(S,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let jaVoice=null;
+function pickVoice(){try{jaVoice=speechSynthesis.getVoices().find(v=>/^ja/i.test(v.lang))||null}catch(e){}}
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';u.rate=.8;if(jaVoice)u.voice=jaVoice;speechSynthesis.speak(u)}catch(e){}}
+const kata=s=>s.replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+96));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b){e.stopPropagation();say(b.dataset.say)}});
+
+/* ---------- KANA DATA ---------- */
+const SEI=[['あいうえお','a i u e o'],['かきくけこ','ka ki ku ke ko'],['さしすせそ','sa shi su se so'],['たちつてと','ta chi tsu te to'],['なにぬねの','na ni nu ne no'],['はひふへほ','ha hi fu he ho'],['まみむめも','ma mi mu me mo'],['や_ゆ_よ','ya _ yu _ yo'],['らりるれろ','ra ri ru re ro'],['わ___を','wa _ _ _ wo'],['ん____','n _ _ _ _']];
+const DAK=[['がぎぐげご','ga gi gu ge go'],['ざじずぜぞ','za ji zu ze zo'],['だぢづでど','da ji zu de do'],['ばびぶべぼ','ba bi bu be bo'],['ぱぴぷぺぽ','pa pi pu pe po']];
+const YO=[['きゃ','kya','きゅ','kyu','きょ','kyo'],['しゃ','sha','しゅ','shu','しょ','sho'],['ちゃ','cha','ちゅ','chu','ちょ','cho'],['にゃ','nya','にゅ','nyu','にょ','nyo'],['ひゃ','hya','ひゅ','hyu','ひょ','hyo'],['みゃ','mya','みゅ','myu','みょ','myo'],['りゃ','rya','りゅ','ryu','りょ','ryo'],['ぎゃ','gya','ぎゅ','gyu','ぎょ','gyo'],['じゃ','ja','じゅ','ju','じょ','jo'],['びゃ','bya','びゅ','byu','びょ','byo'],['ぴゃ','pya','ぴゅ','pyu','ぴょ','pyo']];
+const KX=[['ファ','fa','フィ','fi','フェ','fe'],['フォ','fo','ティ','ti','ディ','di'],['ウィ','wi','ウェ','we','ヴァ','va'],['シェ','she','ジェ','je','チェ','che']];
+const rowsToCells=(rows)=>rows.map(([k,r])=>{const rr=r.split(' ');return [...k].map((c,i)=>c==='_'?null:[c,rr[i]])});
+const BASIC=rowsToCells(SEI).flat().filter(Boolean),DAKU=rowsToCells(DAK).flat().filter(Boolean);
+const KANA_TABS=[['h','平假名'],['k','片假名'],['d','濁音・半濁音'],['y','拗音'],['s','促音・長音・規則'],['x','片假名外來音']];
+let kanaTab='h';
+function cell(c,r){return c?`<button class="kc" data-k="${c}" data-r="${r}"><b lang="ja">${c}</b><small>${r}</small></button>`:'<div class="kc e"></div>'}
+function grid(rows,conv,cls=''){return `<div class="kgrid ${cls}">${rows.map(row=>row.map(x=>x?cell(conv(x[0]),x[1]):cell()).join('')).join('')}</div>`}
+const id=x=>x;
+function renderKana(){
+$('#kanaTabs').innerHTML=KANA_TABS.map(([k,t])=>`<button class="chip${k===kanaTab?' on':''}" data-kt="${k}">${t}</button>`).join('');
+let h='';
+if(kanaTab==='h'||kanaTab==='k'){const cv=kanaTab==='h'?id:kata;
+h=`<div class="explain"><p>${kanaTab==='h'?'平假名有 46 個基本字。由上往下是「あ行、か行、さ行…」，每一行都是同一個子音配上 a i u e o 五個母音，背的時候一行一行背最快。':'片假名和平假名發音完全一樣，只是寫法不同，主要用來寫外來語（例如 テレビ 電視、パン 麵包）和外國人名。'}</p><p class="note">特別注意：し 唸 shi、ち 唸 chi、つ 唸 tsu、ふ 唸 fu（介於 f 與 h 之間）；を 唸 o，只當助詞用；ん 是唯一單獨的子音。</p></div>`+grid(rowsToCells(SEI),cv);}
+else if(kanaTab==='d'){h=`<div class="explain"><p><b>濁音</b>：在字右上角加兩點「゛」，聲音變濁：か→が（ka→ga）、さ→ざ、た→だ、は→ば。<b>半濁音</b>：は行加圈「゜」變成 p 音：は→ぱ。</p><p class="note">ぢ、づ 唸法和 じ、ず 一樣，實際很少用。片假名規則相同。</p></div>`+grid(rowsToCells(DAK),id)+'<h3 style="margin-top:24px">片假名</h3>'+grid(rowsToCells(DAK),kata);}
+else if(kanaTab==='y'){const ys=YO.map(r=>[[r[0],r[1]],[r[2],r[3]],[r[4],r[5]]]);h=`<div class="explain"><p><b>拗音</b>：「い段」的字（き、し、ち…）後面接<b>小</b>的ゃ、ゅ、ょ，兩個字合成一個音節：き+ゃ→きゃ（kya）。小字要寫得比較小，否則會變成兩個音：きや（ki-ya）≠ きゃ（kya）。</p></div>`+grid(ys,id,'y')+'<h3 style="margin-top:24px">片假名</h3>'+grid(ys,kata,'y');}
+else if(kanaTab==='x'){const xs=KX.map(r=>[[r[0],r[1]],[r[2],r[3]],[r[4],r[5]]]);h=`<div class="explain"><p>為了寫外來語，片假名可以用小的ァィゥェォ組出日文原本沒有的音，例如 フォーク（fork 叉子）、パーティー（party）。</p></div>`+grid(xs,id,'y');}
+else{h=`<div class="explain"><h3>促音「っ」</h3><p>小的 っ（片假名 ッ）不發音，代表<b>停頓一拍</b>，讓下一個子音變重：<button class="spk" data-say="きって">▶</button><span lang="ja">きって</span>（kitte 郵票） vs <button class="spk" data-say="きて">▶</button><span lang="ja">きて</span>（kite 來）。</p></div>
+<div class="explain"><h3>長音</h3><p>母音拉長一拍，意思就不同：<button class="spk" data-say="おばあさん">▶</button><span lang="ja">おばあさん</span>（奶奶）vs <button class="spk" data-say="おばさん">▶</button><span lang="ja">おばさん</span>（阿姨）。<br>平假名規則：a段+あ、i段+い、u段+う、e段+い（せんせい）、o段+う（がっこう）。片假名用「ー」：コーヒー。</p></div>
+<div class="explain"><h3>助詞的特別唸法</h3><p>當作助詞時：<b>は</b> 唸 wa、<b>へ</b> 唸 e、<b>を</b> 唸 o。例：<button class="spk" data-say="わたしはがくせいです">▶</button><span lang="ja">わたしは がくせいです</span>（我是學生）。</p></div>
+<div class="explain"><h3>ん 的發音</h3><p>ん 會隨後面的音變化（n / m / ng），初學不用刻意調整，自然唸即可。注意 ん 也算一拍：<span lang="ja">にほん</span> 是三拍 ni-ho-n。</p></div>
+<div class="explain"><h3>重音（高低音）</h3><p>日文靠音的高低區分，例如 はし 可以是「橋」或「筷子」。N5 階段先模仿 ▶ 的語調，不必死背。</p></div>`;}
+$('#kanaBody').innerHTML=h;
+}
+$('#kanaTabs').addEventListener('click',e=>{const b=e.target.closest('[data-kt]');if(b){kanaTab=b.dataset.kt;renderKana();if(!S.kana){S.kana=1;save()}}});
+$('#kanaBody').addEventListener('click',e=>{const b=e.target.closest('.kc[data-k]');if(b){say(b.dataset.k);openKana(b.dataset.k,b.dataset.r);if(!S.kana){S.kana=1;save()}}});
+
+/* ---------- modal ---------- */
+const ov=$('#ov');
+function openModal(html){$('#ovBody').innerHTML=html;ov.classList.add('on')}
+function closeModal(){ov.classList.remove('on')}
+$('#ovX').onclick=closeModal;ov.addEventListener('click',e=>{if(e.target===ov)closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+function openKana(k,r){
+openModal(`<div class="big" lang="ja">${k}</div><p style="text-align:center;font-size:20px;margin:0">${r} <button class="spk" data-say="${k}" aria-label="播放">▶</button></p><p class="note" style="text-align:center">用手指或滑鼠沿著淡色的字描寫</p><canvas class="tr" id="trc" width="600" height="600"></canvas><div style="display:flex;gap:8px;margin-top:10px;justify-content:center"><button class="btn alt" id="trClr">清除重寫</button><button class="btn" id="trHide">隱藏範本</button></div>`);
+const cv=$('#trc'),cx=cv.getContext('2d');let show=true,draw=false,last=null;
+function base(){cx.clearRect(0,0,600,600);cx.strokeStyle='rgba(128,128,128,.25)';cx.lineWidth=2;cx.setLineDash([10,10]);cx.beginPath();cx.moveTo(300,0);cx.lineTo(300,600);cx.moveTo(0,300);cx.lineTo(600,300);cx.stroke();cx.setLineDash([]);if(show){cx.fillStyle='rgba(128,128,128,.22)';cx.font='bold 420px "Noto Sans JP",sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(k,300,320)}}
+base();
+const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*600/r.width,(e.clientY-r.top)*600/r.height]};
+cv.onpointerdown=e=>{draw=true;last=pos(e);try{cv.setPointerCapture(e.pointerId)}catch(_){}};
+cv.onpointermove=e=>{if(!draw)return;const p=pos(e);cx.strokeStyle=getComputedStyle(document.body).color;cx.lineWidth=22;cx.lineCap='round';cx.beginPath();cx.moveTo(...last);cx.lineTo(...p);cx.stroke();last=p};
+cv.onpointerup=cv.onpointercancel=()=>{draw=false};
+$('#trClr').onclick=base;$('#trHide').onclick=e=>{show=!show;e.target.textContent=show?'隱藏範本':'顯示範本';base()};
+}
+
+/* ---------- GRAMMAR DATA ---------- */
+const G=[
+{u:'基本句型',t:'AはBです',s:'A 是 B',p:'名詞 は 名詞 です',d:'「は」是主題助詞（唸 wa），表示「說到 A」；「です」放句尾，是禮貌的「是」。日文動詞、です 一律放在句子最後。',ex:[['わたしは たなかです。','我是田中。'],['これは ほんです。','這是書。'],['やまださんは せんせいです。','山田先生是老師。']]},
+{u:'基本句型',t:'です 的否定與過去',s:'不是／以前是／以前不是',p:'～です → ～じゃありません／～でした／～じゃありませんでした',d:'名詞句的四種形態。じゃありません 也可說得更正式：ではありません。',ex:[['わたしは がくせいじゃありません。','我不是學生。'],['きのうは あめでした。','昨天是雨天。'],['きのうは やすみじゃありませんでした。','昨天不是休假。']]},
+{u:'基本句型',t:'疑問句 か',s:'～嗎？',p:'句子 ＋ か',d:'在句尾加「か」就變成疑問句，語調上揚。不需要改變語序。回答用「はい（是）」或「いいえ（不是）」。',ex:[['がくせいですか。','是學生嗎？'],['はい、そうです。','是的，沒錯。'],['いいえ、ちがいます。','不，不是。']]},
+{u:'基本句型',t:'の：所屬、修飾',s:'～的',p:'名詞 の 名詞',d:'「の」連接兩個名詞，像中文的「的」。也可省略後面的名詞：わたしの（我的）。',ex:[['わたしの ほんです。','是我的書。'],['にほんごの せんせい','日文（的）老師'],['これは だれの かさですか。','這是誰的傘？']]},
+{u:'基本句型',t:'も：也',s:'A 也是～',p:'名詞 も ～',d:'把「は」換成「も」，表示「也」。',ex:[['わたしも がくせいです。','我也是學生。'],['これも ください。','這個也請給我。']]},
+{u:'指示詞',t:'これ・それ・あれ・どれ',s:'這個／那個／那個（遠）／哪個',p:'これ（近我）・それ（近你）・あれ（都遠）・どれ（哪個）',d:'單獨當名詞用。要接名詞時改用 この・その・あの・どの ＋ 名詞。',ex:[['それは なんですか。','那是什麼？'],['この かばんは たかいです。','這個包包很貴。'],['どれが いいですか。','哪一個好？']]},
+{u:'指示詞',t:'ここ・そこ・あそこ・どこ',s:'這裡／那裡／那邊／哪裡',p:'ここ・そこ・あそこ・どこ',d:'表示場所。較禮貌的說法是 こちら・そちら・あちら・どちら。',ex:[['トイレは どこですか。','廁所在哪裡？'],['えきは あそこです。','車站在那邊。']]},
+{u:'形容詞',t:'い形容詞',s:'高い、おいしい…',p:'～い → ～くない／～かった／～くなかった',d:'以「い」結尾的形容詞。去掉い再接變化。修飾名詞時直接放前面：たかい ほん。例外：いい（好）變化時用 よ：よくない、よかった。',ex:[['この ラーメンは おいしいです。','這碗拉麵很好吃。'],['きょうは さむくないです。','今天不冷。'],['りょこうは たのしかったです。','旅行很開心。']]},
+{u:'形容詞',t:'な形容詞',s:'しずか、きれい…',p:'～です／～じゃありません／～でした；修飾名詞：～な ＋ 名詞',d:'變化方式和名詞一樣。修飾名詞時要加「な」：しずかな まち（安靜的城鎮）。注意 きれい、きらい 雖然以い結尾，卻是な形容詞。',ex:[['この まちは しずかです。','這個城鎮很安靜。'],['きれいな へやですね。','好漂亮的房間呢。'],['へやは きれいじゃありません。','房間不乾淨。']]},
+{u:'形容詞',t:'好き・嫌い・上手・下手',s:'喜歡、討厭、擅長、不擅長',p:'名詞 が 好きです',d:'對象用「が」，不是「を」。這些都是な形容詞。',ex:[['わたしは ねこが すきです。','我喜歡貓。'],['たなかさんは りょうりが じょうずです。','田中先生很會做菜。']]},
+{u:'存在',t:'あります・います',s:'有／在',p:'場所 に 物 が あります（無生命）／場所 に 人・動物 が います（有生命）',d:'東西、植物用 あります；人、動物用 います。問在哪裡可以說「物は 場所に あります」。',ex:[['つくえの うえに ほんが あります。','桌上有書。'],['こうえんに いぬが います。','公園裡有狗。'],['ねこは どこに いますか。','貓在哪裡？']]},
+{u:'動詞基礎',t:'動詞的三類',s:'背單字時要記類別',p:'第1類（五段）・第2類（一段：～eる／～iる）・第3類（する、くる）',d:'第2類：以「える」或「いる」結尾的大多是（たべる、みる）。第3類只有 する 和 くる（以及「名詞＋する」如 べんきょうする）。其他都是第1類。例外：かえる（回去）、はいる、はしる、しる 看起來像第2類，其實是第1類。',ex:[['かく（第1類）→ かきます','寫'],['たべる（第2類）→ たべます','吃'],['する → します、くる → きます','做、來']]},
+{u:'動詞基礎',t:'ます形',s:'禮貌的現在／未來',p:'第1類：u→i＋ます（かく→かきます）／第2類：去る＋ます（たべる→たべます）／する→します、くる→きます',d:'ます形是最常用的禮貌說法。日文的現在式也可以表示未來。',ex:[['まいにち にほんごを べんきょうします。','我每天學日文。'],['あした きょうとへ いきます。','明天要去京都。']]},
+{u:'動詞基礎',t:'ます／ません／ました／ませんでした',s:'做／不做／做了／沒做',p:'～ます → ～ません／～ました／～ませんでした',d:'禮貌體動詞的四種形態，只要換字尾。',ex:[['コーヒーを のみません。','我不喝咖啡。'],['きのう えいがを みました。','昨天看了電影。'],['しゅくだいを しませんでした。','沒有寫作業。']]},
+{u:'助詞',t:'を：動作的對象',s:'吃「飯」、看「書」',p:'名詞 を 動詞',d:'「を」唸 o，標示動作直接作用的東西。',ex:[['パンを たべます。','吃麵包。'],['てがみを かきます。','寫信。']]},
+{u:'助詞',t:'に／へ：時間、目的地',s:'在幾點、去哪裡',p:'時間 に ～／場所 に・へ 行きます',d:'具體時間點要加「に」（7じに），但 きょう、あした、まいにち 等不加。移動的目的地用「に」或「へ」（唸 e）。',ex:[['7じに おきます。','7點起床。'],['がっこうへ いきます。','去學校。'],['ともだちに あいます。','和朋友見面。']]},
+{u:'助詞',t:'で：動作地點、手段',s:'在～做、用～',p:'場所 で 動詞／工具 で 動詞',d:'「で」表示動作發生的地點，或使用的工具、交通方式、語言。注意存在（あります）的地點用「に」。',ex:[['としょかんで べんきょうします。','在圖書館讀書。'],['バスで かえります。','搭公車回家。'],['にほんごで はなします。','用日文說。']]},
+{u:'助詞',t:'と・や：和',s:'A 和 B',p:'A と B（全部列出）／A や B など（舉例）',d:'「と」還可以表示「和某人一起」：ともだちと いきます。',ex:[['パンと たまごを かいました。','買了麵包和蛋。'],['ともだちと えいがを みます。','和朋友看電影。'],['りんごや バナナが あります。','有蘋果、香蕉等等。']]},
+{u:'助詞',t:'から・まで',s:'從～到～',p:'時間・場所 から ～ まで',d:'表示起點和終點。「から」放在句子後面時另有「因為」的意思（見下一課）。',ex:[['9じから 5じまで はたらきます。','從9點工作到5點。'],['うちから えきまで あるきます。','從家走到車站。']]},
+{u:'助詞',t:'が：主語、新資訊',s:'是誰／有什麼',p:'疑問詞 が ～／～が わかります・あります',d:'疑問詞（だれ、なに）當主語時一定用「が」，回答也用「が」。わかります（懂）、あります（有）的對象也用が。',ex:[['だれが きましたか。','誰來了？'],['たなかさんが きました。','田中先生來了。'],['にほんごが すこし わかります。','我懂一點日文。']]},
+{u:'句型',t:'から：因為',s:'因為～所以～',p:'原因 ＋ から、結果',d:'「から」接在句子後面表示原因。',ex:[['じかんが ありませんから、タクシーで いきます。','因為沒時間，所以搭計程車去。']]},
+{u:'句型',t:'ましょう・ませんか',s:'一起～吧／要不要～？',p:'動詞ます形去ます ＋ ましょう／ませんか',d:'ませんか 是禮貌的邀請，ましょう 是提議「一起做吧」。',ex:[['いっしょに ひるごはんを たべませんか。','要不要一起吃午餐？'],['ええ、たべましょう。','好啊，一起吃吧。']]},
+{u:'句型',t:'～たいです',s:'想要做～',p:'動詞ます形去ます ＋ たいです',d:'表達自己想做的事。變化和い形容詞一樣：たくないです（不想）。',ex:[['にほんへ いきたいです。','我想去日本。'],['なにを たべたいですか。','你想吃什麼？']]},
+{u:'句型',t:'～が ほしいです',s:'想要（東西）',p:'名詞 が ほしいです',d:'想要某個東西用 ほしい（い形容詞）；想做某件事用 たい。',ex:[['あたらしい くるまが ほしいです。','我想要新車。']]},
+{u:'句型',t:'～に 行きます（目的）',s:'去做～',p:'動詞ます形去ます／動作名詞 ＋ に 行きます・来ます',d:'表示移動的目的。',ex:[['デパートへ かいものに いきます。','去百貨公司買東西。'],['にほんへ りょうりを ならいに きました。','來日本學做菜。']]},
+{u:'て形',t:'て形的變化規則',s:'最重要的動詞變化',p:'第1類：う・つ・る→って／む・ぶ・ぬ→んで／く→いて／ぐ→いで／す→して　第2類：去る＋て　第3類：して、きて',d:'例外：いく → いって。て形本身用來連接動作（～然後～），也用在很多句型。',ex:[['かう→かって、まつ→まって、とる→とって','買、等、拿'],['のむ→のんで、あそぶ→あそんで','喝、玩'],['かく→かいて、いそぐ→いそいで、はなす→はなして','寫、趕、說'],['あさ おきて、かおを あらいます。','早上起床，然後洗臉。']]},
+{u:'て形',t:'～てください',s:'請～',p:'て形 ＋ ください',d:'禮貌地請對方做某事。',ex:[['ちょっと まって ください。','請稍等。'],['もう いちど いって ください。','請再說一次。'],['ゆっくり はなして ください。','請說慢一點。']]},
+{u:'て形',t:'～ています',s:'正在～／～的狀態',p:'て形 ＋ います',d:'表示正在進行的動作，或持續的狀態（住在、結婚了、知道）。',ex:[['いま あめが ふって います。','現在正在下雨。'],['とうきょうに すんで います。','住在東京。'],['けっこんして います。','已婚。']]},
+{u:'て形',t:'～てもいいです／～てはいけません',s:'可以～／不可以～',p:'て形 ＋ もいいです／はいけません',d:'許可與禁止。問「可以～嗎？」就說 ～てもいいですか。',ex:[['しゃしんを とっても いいですか。','可以拍照嗎？'],['ここで たばこを すっては いけません。','這裡不可以抽菸。']]},
+{u:'て形',t:'～てから',s:'做完～之後',p:'て形 ＋ から',d:'強調動作的先後順序。',ex:[['しゅくだいを してから、テレビを みます。','寫完作業後看電視。']]},
+{u:'普通形',t:'ない形',s:'不～（口語否定）',p:'第1類：u→a＋ない（かく→かかない，う→わ：かう→かわない）／第2類：去る＋ない／しない、こない',d:'例外：ある → ない。用於句型：～ないでください（請不要～）。',ex:[['しゃしんを とらないで ください。','請不要拍照。'],['ここに おかないで ください。','請不要放在這裡。']]},
+{u:'普通形',t:'た形與 ～たことがあります',s:'做過～（經驗）',p:'た形（把て形的 て→た、で→だ）＋ ことがあります',d:'表達「曾經做過」。',ex:[['すしを たべた ことが あります。','我吃過壽司。'],['ふじさんに のぼった ことが ありますか。','你爬過富士山嗎？']]},
+{u:'普通形',t:'辭書形與普通體',s:'朋友之間的說法',p:'たべます→たべる、たべません→たべない、たべました→たべた、たべませんでした→たべなかった',d:'對家人、朋友說話用普通體（不用 です・ます）。です 的普通體是 だ。字典上查到的就是辭書形。',ex:[['あした なにする？','明天要做什麼？'],['きょうは やすみだ。','今天休假。']]},
+{u:'普通形',t:'～まえに・～たあとで',s:'～之前／～之後',p:'辭書形・名詞の ＋ まえに／た形・名詞の ＋ あとで',d:'表示時間的前後。',ex:[['ねる まえに はを みがきます。','睡前刷牙。'],['しょくじの あとで、さんぽします。','飯後散步。']]},
+{u:'比較',t:'比較：より・のほうが・いちばん',s:'比較級與最高級',p:'A は B より ～／A と B と どちらが ～ですか／～の なかで ～が いちばん ～',d:'比較兩者與三者以上。',ex:[['でんしゃは バスより はやいです。','電車比公車快。'],['いぬと ねこと どちらが すきですか。','狗和貓你喜歡哪一個？'],['くだものの なかで りんごが いちばん すきです。','水果之中最喜歡蘋果。']]},
+{u:'其他',t:'～なります',s:'變成～',p:'い形容詞～く／な形容詞・名詞＋に ＋ なります',d:'表示狀態的變化。',ex:[['さむく なりました。','變冷了。'],['せんせいに なりたいです。','我想成為老師。']]},
+{u:'其他',t:'疑問詞＋か／も',s:'某個～／什麼都（不）～',p:'なにか（某個東西）・だれか（某人）・どこか（某處）／なにも・だれも・どこも ＋ 否定',d:'加か變成「某～」，加も＋否定變成「什麼都不～」。',ex:[['なにか のみますか。','要喝點什麼嗎？'],['いいえ、なにも いりません。','不，什麼都不需要。'],['へやに だれも いません。','房間裡誰都不在。']]},
+{u:'其他',t:'もう・まだ',s:'已經／還（沒）',p:'もう ～ました／まだ ～ていません',d:'「已經做了嗎？」的回答：はい、もう ～ました／いいえ、まだです。',ex:[['もう ひるごはんを たべましたか。','已經吃午餐了嗎？'],['いいえ、まだ たべて いません。','不，還沒吃。']]},
+{u:'其他',t:'～でしょう',s:'大概～吧',p:'普通形（な形・名詞不加だ）＋ でしょう',d:'表示推測，常見於天氣預報。',ex:[['あしたは あめでしょう。','明天大概會下雨吧。']]}
+];
+const GU=[...new Set(G.map(g=>g.u))];let gU='全部';
+function exRow([j,z]){return `<div class="ex"><button class="spk" data-say="${esc(j.replace(/（.*?）/g,''))}" aria-label="播放">▶</button><span class="j" lang="ja">${esc(j)}</span><span class="z">${esc(z)}</span></div>`}
+function renderGrammar(){
+$('#gTabs').innerHTML=['全部',...GU].map(u=>`<button class="chip${u===gU?' on':''}" data-gu="${u}">${u}</button>`).join('');
+$('#gList').innerHTML=G.map((g,i)=>(gU==='全部'||g.u===gU)?`<details class="g${S.g[i]?' done':''}" data-i="${i}"><summary><span class="n">${S.g[i]?'✓':i+1}</span><span><strong lang="ja">${esc(g.t)}</strong><small>${esc(g.s)}</small></span><span class="lvl">${g.u}</span></summary><div class="gbody"><div class="pat" lang="ja">${esc(g.p)}</div><p>${esc(g.d)}</p>${g.ex.map(exRow).join('')}<p style="margin-top:14px"><button class="btn${S.g[i]?' alt':''}" data-gd="${i}">${S.g[i]?'標記為未學會':'學會了 ✓'}</button></p></div></details>`:'').join('');
+}
+$('#gTabs').addEventListener('click',e=>{const b=e.target.closest('[data-gu]');if(b){gU=b.dataset.gu;renderGrammar()}});
+$('#gList').addEventListener('click',e=>{const b=e.target.closest('[data-gd]');if(!b)return;const i=b.dataset.gd;if(S.g[i])delete S.g[i];else S.g[i]=1;save();const d=b.closest('details');d.classList.toggle('done',!!S.g[i]);d.querySelector('.n').textContent=S.g[i]?'✓':(+i+1);b.textContent=S.g[i]?'標記為未學會':'學會了 ✓';b.classList.toggle('alt',!!S.g[i])});
+
+/* ---------- VOCAB DATA (かな|漢字|中文|類別) ---------- */
+const VRAW={
+'寒暄用語':`おはようございます||早安
+こんにちは||午安、你好
+こんばんは||晚安（晚上見面）
+おやすみなさい||晚安（睡前）
+さようなら||再見
+ありがとうございます||謝謝
+どうも||謝謝、你好（簡短）
+すみません||不好意思、對不起
+ごめんなさい||對不起
+はじめまして||初次見面
+どうぞ よろしく おねがいします||請多指教
+おねがいします||拜託、麻煩你
+いただきます||開動了
+ごちそうさまでした||謝謝招待（吃完）
+いってきます||我出門了
+いってらっしゃい||路上小心
+ただいま||我回來了
+おかえりなさい||歡迎回來
+しつれいします|失礼します|打擾了
+どういたしまして||不客氣
+はい||是、好
+いいえ||不、不是
+そうですね||是啊
+ちょっと まって ください||請稍等
+おげんきですか|お元気ですか|你好嗎？`,
+'人與家族':`わたし|私|我
+あなた||你
+かれ|彼|他、男朋友
+かのじょ|彼女|她、女朋友
+ひと|人|人
+おとこ|男|男
+おんな|女|女
+こども|子供|小孩
+おとな|大人|大人
+ともだち|友達|朋友
+かぞく|家族|家人
+ちち|父|（我的）父親
+はは|母|（我的）母親
+おとうさん|お父さん|父親（稱呼）
+おかあさん|お母さん|母親（稱呼）
+あに|兄|（我的）哥哥
+あね|姉|（我的）姊姊
+おにいさん|お兄さん|哥哥（稱呼）
+おねえさん|お姉さん|姊姊（稱呼）
+おとうと|弟|弟弟
+いもうと|妹|妹妹
+きょうだい|兄弟|兄弟姊妹
+りょうしん|両親|父母
+そふ|祖父|（我的）祖父
+そぼ|祖母|（我的）祖母
+おじいさん||爺爺、老先生
+おばあさん||奶奶、老太太
+おじさん||伯伯、叔叔
+おばさん||阿姨、伯母
+おっと|夫|丈夫
+つま|妻|妻子
+せんせい|先生|老師、醫生
+がくせい|学生|學生
+いしゃ|医者|醫生
+かいしゃいん|会社員|公司職員
+けいかん|警官|警察
+みなさん|皆さん|大家
+〜さん||～先生／小姐`,
+'疑問詞・指示詞':`なに・なん|何|什麼
+だれ|誰|誰
+どなた||哪位（禮貌）
+いつ||什麼時候
+どこ||哪裡
+どちら||哪邊、哪個（禮貌）
+どれ||哪個
+どの||哪個（＋名詞）
+どう||怎麼樣
+どうして||為什麼
+なぜ||為什麼
+いくら||多少錢
+いくつ||幾個、幾歲
+なんじ|何時|幾點
+なんようび|何曜日|星期幾
+どんな||什麼樣的
+これ||這個
+それ||那個
+あれ||那個（遠）
+この||這（＋名詞）
+その||那（＋名詞）
+あの||那（遠，＋名詞）
+ここ||這裡
+そこ||那裡
+あそこ||那邊`,
+'時間':`いま|今|現在
+きょう|今日|今天
+あした|明日|明天
+きのう|昨日|昨天
+おととい|一昨日|前天
+あさって|明後日|後天
+けさ|今朝|今天早上
+こんばん|今晩|今晚
+あさ|朝|早上
+ひる|昼|中午、白天
+ばん|晩|晚上
+よる|夜|夜晚
+ごぜん|午前|上午
+ごご|午後|下午
+まいにち|毎日|每天
+まいあさ|毎朝|每天早上
+まいばん|毎晩|每天晚上
+こんしゅう|今週|這週
+らいしゅう|来週|下週
+せんしゅう|先週|上週
+こんげつ|今月|這個月
+らいげつ|来月|下個月
+せんげつ|先月|上個月
+ことし|今年|今年
+らいねん|来年|明年
+きょねん|去年|去年
+じかん|時間|時間
+〜じ|〜時|～點
+〜ふん・ぷん|〜分|～分
+はん|半|半
+しゅうまつ|週末|週末
+やすみ|休み|休假
+なつやすみ|夏休み|暑假
+はる|春|春天
+なつ|夏|夏天
+あき|秋|秋天
+ふゆ|冬|冬天
+たんじょうび|誕生日|生日
+とき|時|～的時候`,
+'食物飲料':`ごはん|ご飯|飯、餐
+あさごはん|朝ご飯|早餐
+ひるごはん|昼ご飯|午餐
+ばんごはん|晩ご飯|晚餐
+たべもの|食べ物|食物
+のみもの|飲み物|飲料
+みず|水|水
+おちゃ|お茶|茶
+コーヒー||咖啡
+ぎゅうにゅう|牛乳|牛奶
+ジュース||果汁
+おさけ|お酒|酒
+ビール||啤酒
+パン||麵包
+にく|肉|肉
+さかな|魚|魚
+やさい|野菜|蔬菜
+くだもの|果物|水果
+たまご|卵|蛋
+りんご||蘋果
+バナナ||香蕉
+みかん||橘子
+ぎゅうにく|牛肉|牛肉
+ぶたにく|豚肉|豬肉
+とりにく|鳥肉|雞肉
+しお|塩|鹽
+さとう|砂糖|糖
+しょうゆ||醬油
+おかし|お菓子|點心、零食
+ケーキ||蛋糕
+すし||壽司
+ラーメン||拉麵
+カレー||咖哩
+てんぷら||天婦羅
+べんとう|弁当|便當
+りょうり|料理|料理、做菜
+レストラン||餐廳
+しょくどう|食堂|食堂
+はし|箸|筷子
+スプーン||湯匙
+ちゃわん|茶碗|飯碗
+コップ||杯子
+さら|皿|盤子`,
+'地點建築':`うち・いえ|家|家
+へや|部屋|房間
+だいどころ|台所|廚房
+トイレ||廁所
+おふろ|お風呂|浴室、浴缸
+にわ|庭|院子
+がっこう|学校|學校
+だいがく|大学|大學
+きょうしつ|教室|教室
+としょかん|図書館|圖書館
+かいしゃ|会社|公司
+びょういん|病院|醫院
+ぎんこう|銀行|銀行
+ゆうびんきょく|郵便局|郵局
+えき|駅|車站
+みせ|店|店
+デパート||百貨公司
+スーパー||超市
+コンビニ||便利商店
+ほんや|本屋|書店
+こうえん|公園|公園
+ホテル||飯店
+くうこう|空港|機場
+まち|町|城鎮、街
+くに|国|國家
+みち|道|道路
+はし|橋|橋
+かど|角|轉角
+いりぐち|入口|入口
+でぐち|出口|出口
+たいしかん|大使館|大使館
+こうばん|交番|派出所
+えいがかん|映画館|電影院
+プール||游泳池`,
+'交通':`くるま|車|汽車
+でんしゃ|電車|電車
+ちかてつ|地下鉄|地鐵
+しんかんせん|新幹線|新幹線
+バス||公車
+タクシー||計程車
+ひこうき|飛行機|飛機
+ふね|船|船
+じてんしゃ|自転車|腳踏車
+きっぷ|切符|車票
+ちず|地図|地圖
+りょこう|旅行|旅行`,
+'身體':`からだ|体|身體
+あたま|頭|頭
+かお|顔|臉
+め|目|眼睛
+みみ|耳|耳朵
+はな|鼻|鼻子
+くち|口|嘴巴
+は|歯|牙齒
+て|手|手
+あし|足|腳
+おなか||肚子
+せ・せい|背|身高
+かぜ|風邪|感冒
+くすり|薬|藥
+びょうき|病気|生病`,
+'自然天氣':`てんき|天気|天氣
+あめ|雨|雨
+ゆき|雪|雪
+かぜ|風|風
+くもり|曇り|陰天
+はれ|晴れ|晴天
+そら|空|天空
+やま|山|山
+かわ|川|河
+うみ|海|海
+いけ|池|池塘
+き|木|樹
+はな|花|花
+いぬ|犬|狗
+ねこ|猫|貓
+とり|鳥|鳥
+どうぶつ|動物|動物
+ひ|日|太陽、日子
+つき|月|月亮
+ほし|星|星星`,
+'物品':`ほん|本|書
+ノート||筆記本
+えんぴつ|鉛筆|鉛筆
+ペン||筆
+じしょ|辞書|字典
+かみ|紙|紙
+かばん||包包
+かさ|傘|傘
+さいふ|財布|錢包
+おかね|お金|錢
+とけい|時計|時鐘、手錶
+めがね|眼鏡|眼鏡
+でんわ|電話|電話
+けいたい|携帯|手機
+テレビ||電視
+ラジオ||收音機
+パソコン||電腦
+カメラ||相機
+しゃしん|写真|照片
+つくえ|机|桌子
+いす|椅子|椅子
+ベッド||床
+ドア||門
+まど|窓|窗戶
+でんき|電気|電燈、電
+かぎ|鍵|鑰匙
+はこ|箱|箱子
+ふく|服|衣服
+シャツ||襯衫
+ズボン||褲子
+くつ|靴|鞋子
+ぼうし|帽子|帽子
+てがみ|手紙|信
+きって|切手|郵票
+しんぶん|新聞|報紙
+ざっし|雑誌|雜誌
+えいが|映画|電影
+おんがく|音楽|音樂
+うた|歌|歌
+スポーツ||運動
+しゅくだい|宿題|作業
+しけん|試験|考試
+もんだい|問題|問題
+ことば|言葉|語言、詞
+にほんご|日本語|日文
+えいご|英語|英文
+かんじ|漢字|漢字`,
+'動詞':`あう|会う|見面|1
+あそぶ|遊ぶ|玩|1
+あらう|洗う|洗|1
+ある||有、在（物）|1
+あるく|歩く|走路|1
+いう|言う|說|1
+いく|行く|去|1
+いそぐ|急ぐ|趕快|1
+うたう|歌う|唱歌|1
+うる|売る|賣|1
+おく|置く|放置|1
+おす|押す|按、推|1
+およぐ|泳ぐ|游泳|1
+おわる|終わる|結束|1
+かう|買う|買|1
+かえす|返す|歸還|1
+かえる|帰る|回去|1
+かく|書く|寫|1
+かす|貸す|借出|1
+きく|聞く|聽、問|1
+きる|切る|切|1
+しぬ|死ぬ|死|1
+しる|知る|知道|1
+すう|吸う|吸|1
+すむ|住む|居住|1
+すわる|座る|坐|1
+たつ|立つ|站|1
+たのむ|頼む|拜託|1
+つかう|使う|使用|1
+つく|着く|抵達|1
+つくる|作る|做、製作|1
+とる|取る|拿|1
+とる|撮る|拍（照）|1
+ならう|習う|學習（向人學）|1
+なる||變成|1
+ぬぐ|脱ぐ|脫|1
+のぼる|登る|爬、登|1
+のむ|飲む|喝、吃藥|1
+のる|乗る|搭乘|1
+はいる|入る|進入|1
+はじまる|始まる|開始|1
+はしる|走る|跑|1
+はたらく|働く|工作|1
+はなす|話す|說話|1
+ひく|弾く|彈（樂器）|1
+ふる|降る|下（雨、雪）|1
+まがる|曲がる|轉彎|1
+まつ|待つ|等|1
+もつ|持つ|拿、持有|1
+もらう||得到、收到|1
+やすむ|休む|休息|1
+よぶ|呼ぶ|叫|1
+よむ|読む|讀|1
+わかる|分かる|懂|1
+わたる|渡る|過（馬路）|1
+いる||有、在（人、動物）|2
+おきる|起きる|起床|2
+おりる|降りる|下（車）|2
+かりる|借りる|借入|2
+きる|着る|穿（上衣）|2
+みる|見る|看|2
+できる||能、會|2
+あびる|浴びる|淋（浴）|2
+たべる|食べる|吃|2
+でる|出る|出去|2
+ねる|寝る|睡覺|2
+みせる|見せる|給～看|2
+あける|開ける|打開|2
+しめる|閉める|關上|2
+おしえる|教える|教、告訴|2
+おぼえる|覚える|記住|2
+わすれる|忘れる|忘記|2
+つける||打開（電器）|2
+かける||打（電話）、戴（眼鏡）|2
+つかれる|疲れる|累|2
+うまれる|生まれる|出生|2
+あげる||給（別人）|2
+くれる||給（我）|2
+する||做|3
+くる|来る|來|3
+べんきょうする|勉強する|唸書|3
+りょうりする|料理する|做菜|3
+そうじする|掃除する|打掃|3
+せんたくする|洗濯する|洗衣服|3
+さんぽする|散歩する|散步|3
+かいものする|買い物する|購物|3
+けっこんする|結婚する|結婚|3
+でんわする|電話する|打電話|3`,
+'い形容詞':`いい・よい||好
+わるい|悪い|壞
+おおきい|大きい|大
+ちいさい|小さい|小
+たかい|高い|高、貴
+やすい|安い|便宜
+ひくい|低い|低、矮
+あたらしい|新しい|新
+ふるい|古い|舊
+ながい|長い|長
+みじかい|短い|短
+おおい|多い|多
+すくない|少ない|少
+あつい|暑い|熱（天氣）
+あつい|熱い|燙
+さむい|寒い|冷（天氣）
+つめたい|冷たい|冰涼
+あたたかい|暖かい|溫暖
+すずしい|涼しい|涼爽
+おいしい||好吃
+まずい||難吃
+あまい|甘い|甜
+からい|辛い|辣
+おもしろい|面白い|有趣
+つまらない||無聊
+たのしい|楽しい|快樂、開心
+むずかしい|難しい|難
+やさしい|易しい|簡單
+やさしい|優しい|溫柔
+いそがしい|忙しい|忙
+いたい|痛い|痛
+はやい|早い|早
+はやい|速い|快
+おそい|遅い|慢、晚
+ちかい|近い|近
+とおい|遠い|遠
+ひろい|広い|寬
+せまい|狭い|窄
+おもい|重い|重
+かるい|軽い|輕
+あかるい|明るい|明亮
+くらい|暗い|暗
+つよい|強い|強
+よわい|弱い|弱
+かわいい||可愛
+きたない|汚い|髒
+うるさい||吵
+あぶない|危ない|危險
+わかい|若い|年輕`,
+'な形容詞':`きれい||漂亮、乾淨
+しずか|静か|安靜
+にぎやか||熱鬧
+げんき|元気|有精神
+ゆうめい|有名|有名
+しんせつ|親切|親切
+ひま|暇|有空
+べんり|便利|方便
+ふべん|不便|不方便
+すき|好き|喜歡
+きらい|嫌い|討厭
+だいすき|大好き|最喜歡
+じょうず|上手|擅長
+へた|下手|不擅長
+だいじょうぶ|大丈夫|沒問題
+たいへん|大変|辛苦、糟糕
+いろいろ||各式各樣
+ハンサム||帥
+じょうぶ|丈夫|堅固、健壯`,
+'顏色位置':`いろ|色|顏色
+あか|赤|紅色
+あお|青|藍色
+しろ|白|白色
+くろ|黒|黑色
+きいろ|黄色|黃色
+ちゃいろ|茶色|咖啡色
+みどり|緑|綠色
+うえ|上|上面
+した|下|下面
+まえ|前|前面
+うしろ|後ろ|後面
+なか|中|裡面
+そと|外|外面
+みぎ|右|右邊
+ひだり|左|左邊
+となり|隣|隔壁
+よこ|横|旁邊
+ちかく|近く|附近
+あいだ|間|之間
+ひがし|東|東
+にし|西|西
+みなみ|南|南
+きた|北|北`,
+'副詞・其他':`とても||非常
+すこし|少し|一點點
+ちょっと||一點、稍微
+たくさん||很多
+ぜんぶ|全部|全部
+いつも||總是
+よく||常常、好好地
+ときどき|時々|有時
+あまり||（不）太～
+ぜんぜん|全然|完全（不）
+もう||已經
+まだ||還（沒）
+また||又、再
+すぐ||馬上
+ゆっくり||慢慢地
+いっしょに|一緒に|一起
+ひとりで|一人で|一個人
+だんだん||漸漸地
+もっと||更
+いちばん|一番|最
+たぶん|多分|大概
+ほんとうに|本当に|真的
+そして||然後
+それから||之後、還有
+でも||但是
+じゃあ||那麼
+ええ||嗯、是`
+};
+const V=[];
+for(const [cat,txt] of Object.entries(VRAW))for(const line of txt.split('\n')){const [k,j,m,g]=line.split('|');V.push({c:cat,k:k.trim(),j:(j||'').trim(),m:(m||'').trim(),g:g||'',id:cat+':'+k+':'+j})}
+const VC=Object.keys(VRAW);let vCat='寒暄用語',vHide=false,vUnk=false;
+const GL={1:'第1類動詞',2:'第2類動詞',3:'第3類動詞'};
+function renderVocab(){
+const q=$('#vq').value.trim();
+$('#vTabs').innerHTML=['全部',...VC].map(c=>`<button class="chip${c===vCat?' on':''}" data-vc="${c}">${c}</button>`).join('');
+let list=V.filter(v=>(vCat==='全部'||v.c===vCat)&&(!q||v.k.includes(q)||v.j.includes(q)||v.m.includes(q)||kata(v.k).includes(q))&&(!vUnk||!S.v[v.id]));
+const kn=V.filter(v=>S.v[v.id]).length;
+$('#vCount').textContent=`顯示 ${list.length} 個｜全部 ${V.length} 個單字中已記住 ${kn} 個`;
+$('#vList').className='vlist'+(vHide?' hide-zh':'');
+$('#vList').innerHTML=list.map((v,i)=>{const main=v.j||v.k;return `<div class="vc${S.v[v.id]?' known':''}"><div><button class="spk" data-say="${esc(v.k.replace(/〜|・.*/g,''))}" aria-label="播放" style="padding:0 6px 0 0;min-height:0">▶</button><span class="k" lang="ja">${esc(main)}</span></div><div class="acts"><button class="knowb" data-vk="${esc(v.id)}">${S.v[v.id]?'已記住':'記住'}</button></div>${v.j?`<div class="r" lang="ja">${esc(v.k)}</div>`:''}<div class="m">${esc(v.m)}${v.g?` <span class="tag">${GL[v.g]}</span>`:''}</div></div>`}).join('');
+}
+$('#vTabs').addEventListener('click',e=>{const b=e.target.closest('[data-vc]');if(b){vCat=b.dataset.vc;renderVocab()}});
+$('#vq').addEventListener('input',()=>{if($('#vq').value.trim())vCat='全部';renderVocab()});
+$('#vHide').onclick=e=>{vHide=!vHide;e.target.classList.toggle('on',vHide);renderVocab()};
+$('#vUnk').onclick=e=>{vUnk=!vUnk;e.target.classList.toggle('on',vUnk);renderVocab()};
+$('#vList').addEventListener('click',e=>{const b=e.target.closest('[data-vk]');if(!b)return;const k=b.dataset.vk;if(S.v[k])delete S.v[k];else S.v[k]=1;save();if(vUnk)renderVocab();else{b.closest('.vc').classList.toggle('known',!!S.v[k]);b.textContent=S.v[k]?'已記住':'記住';const kn=V.filter(v=>S.v[v.id]).length;$('#vCount').textContent=$('#vCount').textContent.replace(/已記住 \d+/,'已記住 '+kn)}});
+
+/* ---------- NUMBERS ---------- */
+const R=s=>s.replace(/\*(.+?)\*/g,'<span class="irr">$1</span>');
+const NB=[
+['數字 0–10',[['0','ゼロ・れい'],['1','いち'],['2','に'],['3','さん'],['4','*よん*・し'],['5','ご'],['6','ろく'],['7','*なな*・しち'],['8','はち'],['9','*きゅう*・く'],['10','じゅう']],'11 = じゅういち、20 = にじゅう、35 = さんじゅうご，組合規則和中文一樣。'],
+['百、千、萬',[['100','ひゃく'],['300','さん*びゃく*'],['600','*ろっぴゃく*'],['800','*はっぴゃく*'],['1,000','せん'],['3,000','さん*ぜん*'],['8,000','*はっせん*'],['10,000','いちまん']],'日文的「萬」要說 いちまん（一萬），不能只說 まん。'],
+['～時（幾點）',[['1時','いちじ'],['4時','*よじ*'],['7時','*しちじ*'],['9時','*くじ*'],['12時','じゅうにじ'],['幾點','なんじ']],'其他照一般數字唸。半（はん）＝半：3時半 さんじはん。'],
+['～分',[['1分','*いっぷん*'],['2分','にふん'],['3分','さん*ぷん*'],['4分','よん*ぷん*'],['5分','ごふん'],['6分','*ろっぷん*'],['7分','ななふん'],['8分','*はっぷん*'],['9分','きゅうふん'],['10分','*じゅっぷん*']],'ふん／ぷん 的變化要整組背。'],
+['星期',[['星期一','げつようび（月曜日）'],['星期二','かようび（火曜日）'],['星期三','すいようび（水曜日）'],['星期四','もくようび（木曜日）'],['星期五','きんようび（金曜日）'],['星期六','どようび（土曜日）'],['星期日','にちようび（日曜日）']],'用「月火水木金土日」記，順序和中文的星期一到日相同。'],
+['月份',[['1月','いちがつ'],['4月','*しがつ*'],['7月','*しちがつ*'],['9月','*くがつ*'],['12月','じゅうにがつ'],['幾月','なんがつ']],'其他月份照一般數字＋がつ。'],
+['日期（幾號）',[['1日','*ついたち*'],['2日','*ふつか*'],['3日','*みっか*'],['4日','*よっか*'],['5日','*いつか*'],['6日','*むいか*'],['7日','*なのか*'],['8日','*ようか*'],['9日','*ここのか*'],['10日','*とおか*'],['14日','じゅう*よっか*'],['20日','*はつか*'],['24日','にじゅう*よっか*']],'其他日期是「數字＋にち」，例如 11日 じゅういちにち。2日～10日也可以表示「～天」。'],
+['～つ（一般東西）',[['1個','ひとつ'],['2個','ふたつ'],['3個','みっつ'],['4個','よっつ'],['5個','いつつ'],['6個','むっつ'],['7個','ななつ'],['8個','やっつ'],['9個','ここのつ'],['10個','とお'],['幾個','いくつ']],'數不確定用什麼量詞的東西時都可以用，只能數到 10。'],
+['～人（人數）',[['1人','*ひとり*'],['2人','*ふたり*'],['3人','さんにん'],['4人','*よにん*'],['幾人','なんにん']],'3 人以上是「數字＋にん」。'],
+['其他常用量詞',[['～枚','薄平的東西：紙、襯衫、票'],['～本','細長的東西：筆、瓶子；*いっぽん、さんぼん、ろっぽん、はっぽん*'],['～個','小東西：*いっこ、ろっこ、はっこ、じゅっこ*'],['～冊','書本：*いっさつ、はっさつ*'],['～台','機器、車輛'],['～匹','小動物：*いっぴき、さんびき、ろっぴき*'],['～階','樓層：*いっかい、さんがい*'],['～歳','年齡：*いっさい、はっさい、はたち*（20歲）'],['～回','次數：*いっかい*'],['～円','日圓：*よえん*（4圓）']],'']
+];
+function renderNumbers(){$('#nGrid').innerHTML=NB.map(([t,rows,n])=>`<div class="nbox"><h3>${t}</h3><table>${rows.map(([a,b])=>{const plain=b.replace(/\*/g,'').replace(/（.*?）/g,'');const sp=/[ぁ-ん]/.test(plain)&&!/[一-龥]{2}/.test(plain.replace(/（.*）/,''));return `<tr><td>${a}</td><td class="j" lang="ja">${sp?`<button class="spk" data-say="${esc(plain.split('・')[0].split('、')[0])}" aria-label="播放" style="min-height:0;padding:0 6px 0 0">▶</button>`:''}${R(esc(b))}</td></tr>`}).join('')}</table>${n?`<p class="note">${n}</p>`:''}</div>`).join('')}
+
+/* ---------- KANJI (字|音讀|訓讀|意思|例詞) ---------- */
+const KJRAW={'數字':`一|イチ・イツ|ひと(つ)|一|一人（ひとり）
+二|ニ|ふた(つ)|二|二人（ふたり）
+三|サン|みっ(つ)|三|三月（さんがつ）
+四|シ|よ・よん・よっ(つ)|四|四時（よじ）
+五|ゴ|いつ(つ)|五|五日（いつか）
+六|ロク|むっ(つ)|六|六百（ろっぴゃく）
+七|シチ|なな(つ)|七|七時（しちじ）
+八|ハチ|やっ(つ)|八|八百（はっぴゃく）
+九|キュウ・ク|ここの(つ)|九|九時（くじ）
+十|ジュウ|とお|十|十日（とおか）
+百|ヒャク|—|百|三百（さんびゃく）
+千|セン|ち|千|三千（さんぜん）
+万|マン・バン|—|萬|一万円（いちまんえん）
+円|エン|まる(い)|圓、日圓|百円（ひゃくえん）`,
+'時間':`日|ニチ・ジツ|ひ・か|日、太陽|日本（にほん）
+月|ゲツ・ガツ|つき|月、月亮|月曜日（げつようび）
+火|カ|ひ|火|火曜日（かようび）
+水|スイ|みず|水|水曜日（すいようび）
+木|モク・ボク|き|樹木|木曜日（もくようび）
+金|キン・コン|かね|金、錢|お金（おかね）
+土|ド・ト|つち|土|土曜日（どようび）
+年|ネン|とし|年|来年（らいねん）
+時|ジ|とき|時間|時計（とけい）
+分|ブン・フン|わ(かる)|分、理解|五分（ごふん）
+半|ハン|なか(ば)|半|半分（はんぶん）
+週|シュウ|—|週|来週（らいしゅう）
+今|コン|いま|現在|今月（こんげつ）
+毎|マイ|—|每|毎日（まいにち）
+午|ゴ|—|正午|午後（ごご）
+間|カン・ケン|あいだ・ま|之間|時間（じかん）
+何|カ|なに・なん|什麼|何時（なんじ）`,
+'方位':`上|ジョウ|うえ・あ(がる)|上|上手（じょうず）
+下|カ・ゲ|した・さ(がる)|下|地下鉄（ちかてつ）
+左|サ|ひだり|左|左手（ひだりて）
+右|ウ・ユウ|みぎ|右|右手（みぎて）
+中|チュウ|なか|中、裡面|中国（ちゅうごく）
+外|ガイ|そと|外|外国（がいこく）
+前|ゼン|まえ|前|午前（ごぜん）
+後|ゴ・コウ|うし(ろ)・あと|後|午後（ごご）
+東|トウ|ひがし|東|東京（とうきょう）
+西|セイ・サイ|にし|西|西口（にしぐち）
+南|ナン|みなみ|南|南口（みなみぐち）
+北|ホク|きた|北|北口（きたぐち）`,
+'形容':`大|ダイ・タイ|おお(きい)|大|大学（だいがく）
+小|ショウ|ちい(さい)・こ|小|小学校（しょうがっこう）
+高|コウ|たか(い)|高、貴|高校（こうこう）
+安|アン|やす(い)|便宜、安|安心（あんしん）
+新|シン|あたら(しい)|新|新聞（しんぶん）
+古|コ|ふる(い)|舊|中古（ちゅうこ）
+長|チョウ|なが(い)|長|社長（しゃちょう）
+多|タ|おお(い)|多|多分（たぶん）
+少|ショウ|すく(ない)・すこ(し)|少|少年（しょうねん）
+白|ハク|しろ(い)|白|白紙（はくし）`,
+'自然':`山|サン|やま|山|富士山（ふじさん）
+川|セン|かわ|河川|小川（おがわ）
+田|デン|た|田|田中（たなか）
+天|テン|あめ|天|天気（てんき）
+気|キ・ケ|—|氣|元気（げんき）
+雨|ウ|あめ|雨|大雨（おおあめ）
+空|クウ|そら|天空、空|空港（くうこう）
+花|カ|はな|花|花火（はなび）`,
+'人與身體':`人|ジン・ニン|ひと|人|日本人（にほんじん）
+男|ダン・ナン|おとこ|男|男の子（おとこのこ）
+女|ジョ・ニョ|おんな|女|女の人（おんなのひと）
+子|シ・ス|こ|孩子|女子（じょし）
+父|フ|ちち|父親|お父さん（おとうさん）
+母|ボ|はは|母親|お母さん（おかあさん）
+友|ユウ|とも|朋友|友達（ともだち）
+名|メイ・ミョウ|な|名字|名前（なまえ）
+口|コウ|くち|口|入口（いりぐち）
+目|モク|め|眼睛|目的（もくてき）
+耳|ジ|みみ|耳朵|耳鼻科（じびか）
+手|シュ|て|手|切手（きって）
+足|ソク|あし|腳|一足（いっそく）`,
+'學校社會':`学|ガク|まな(ぶ)|學習|学生（がくせい）
+校|コウ|—|學校|学校（がっこう）
+生|セイ・ショウ|い(きる)・う(まれる)|生|先生（せんせい）
+先|セン|さき|先、前|先週（せんしゅう）
+本|ホン|もと|書、根本|本屋（ほんや）
+文|ブン・モン|ふみ|文章|文学（ぶんがく）
+字|ジ|—|字|漢字（かんじ）
+語|ゴ|かた(る)|語言|日本語（にほんご）
+国|コク|くに|國家|外国（がいこく）
+車|シャ|くるま|車|電車（でんしゃ）
+電|デン|—|電|電話（でんわ）
+駅|エキ|—|車站|駅前（えきまえ）
+道|ドウ|みち|道路|水道（すいどう）
+店|テン|みせ|店|店員（てんいん）
+社|シャ|やしろ|公司、神社|会社（かいしゃ）`,
+'動作':`行|コウ・ギョウ|い(く)|去、進行|銀行（ぎんこう）
+来|ライ|く(る)|來|来年（らいねん）
+出|シュツ|で(る)・だ(す)|出|出口（でぐち）
+入|ニュウ|はい(る)・い(れる)|入|入学（にゅうがく）
+見|ケン|み(る)|看|見学（けんがく）
+聞|ブン|き(く)|聽、問|新聞（しんぶん）
+読|ドク|よ(む)|讀|読書（どくしょ）
+書|ショ|か(く)|寫|辞書（じしょ）
+話|ワ|はな(す)・はなし|說話|会話（かいわ）
+言|ゲン・ゴン|い(う)|說|言語（げんご）
+食|ショク|た(べる)|吃|食堂（しょくどう）
+飲|イン|の(む)|喝|飲料（いんりょう）
+買|バイ|か(う)|買|売買（ばいばい）
+休|キュウ|やす(む)|休息|休日（きゅうじつ）
+会|カイ|あ(う)|見面、會|会社（かいしゃ）
+立|リツ|た(つ)|站|国立（こくりつ）`};
+const KJ=[];for(const [c,t] of Object.entries(KJRAW))for(const l of t.split('\n')){const [k,on,kun,m,ex]=l.split('|');KJ.push({c,k,on,kun,m,ex})}
+const KJC=Object.keys(KJRAW);let kjCat='全部';
+function renderKanji(){
+$('#kjTabs').innerHTML=['全部',...KJC].map(c=>`<button class="chip${c===kjCat?' on':''}" data-kjc="${c}">${c}</button>`).join('');
+$('#kjGrid').innerHTML=KJ.map((k,i)=>(kjCat==='全部'||k.c===kjCat)?`<button class="kj${S.kj[k.k]?' known':''}" data-kj="${i}"><b lang="ja">${k.k}</b><small>${esc(k.m.split('、')[0])}</small></button>`:'').join('');
+}
+$('#kjTabs').addEventListener('click',e=>{const b=e.target.closest('[data-kjc]');if(b){kjCat=b.dataset.kjc;renderKanji()}});
+$('#kjGrid').addEventListener('click',e=>{const b=e.target.closest('[data-kj]');if(!b)return;const k=KJ[b.dataset.kj];const m=k.ex.match(/^(.*)（(.*)）$/)||[0,k.ex,''];
+openModal(`<div class="big" lang="ja">${k.k}</div><p style="text-align:center;font-size:18px;margin:0 0 12px">${esc(k.m)}</p><div class="nbox"><table><tr><td>音讀</td><td class="j" lang="ja">${esc(k.on)}</td></tr><tr><td>訓讀</td><td class="j" lang="ja">${esc(k.kun)}</td></tr><tr><td>例詞</td><td class="j" lang="ja"><button class="spk" data-say="${esc(m[2])}" style="min-height:0;padding:0 6px 0 0">▶</button>${esc(m[1])}　${esc(m[2])}</td></tr></table></div><p style="text-align:center;margin-top:14px"><button class="btn${S.kj[k.k]?' alt':''}" id="kjK">${S.kj[k.k]?'標記為未記住':'記住了 ✓'}</button></p>`);
+$('#kjK').onclick=()=>{if(S.kj[k.k])delete S.kj[k.k];else S.kj[k.k]=1;save();closeModal();renderKanji()};});
+
+/* ---------- PRACTICE ---------- */
+const KANA_ALL=[...BASIC,...DAKU];
+const MODES=[
+['hira','平假名 → 羅馬拼音','看平假名選出正確讀音'],
+['kata','片假名 → 羅馬拼音','看片假名選出正確讀音'],
+['romaji','羅馬拼音 → 平假名','看讀音選出正確的字'],
+['vjz','單字：日文 → 中文','看日文選中文意思'],
+['vzj','單字：中文 → 日文','看中文選日文'],
+['kjr','漢字讀音','看漢字詞選出正確讀法'],
+['kjm','漢字意思','看漢字選出意思'],
+['verb','動詞分類','判斷動詞屬於第幾類']];
+function uniqPick(pool,ans,key,n=3){const out=[];for(const x of shuffle(pool)){const v=key(x);if(v!==ans&&!out.includes(v))out.push(v);if(out.length===n)break}return shuffle([ans,...out])}
+function makeQ(mode){
+const qs=[];
+if(mode==='hira'||mode==='kata'||mode==='romaji'){for(const [c,r] of shuffle(KANA_ALL).slice(0,10)){const ch=mode==='kata'?kata(c):c;
+if(mode==='romaji')qs.push({q:r,a:c,o:uniqPick(KANA_ALL,c,x=>x[0]),s:c,cls:'sm'});else qs.push({q:ch,a:r,o:uniqPick(KANA_ALL,r,x=>x[1]),s:c})}}
+else if(mode==='vjz'||mode==='vzj'){const pool=V.filter(v=>!/〜/.test(v.k));for(const v of shuffle(pool).slice(0,10)){if(mode==='vjz')qs.push({q:v.j||v.k,sub:v.j?v.k:'',a:v.m,o:uniqPick(pool,v.m,x=>x.m),s:v.k,cls:'sm'});else{const f=x=>x.j?x.j+'（'+x.k+'）':x.k;qs.push({q:v.m,a:f(v),o:uniqPick(pool,f(v),f),s:v.k,cls:'sm'})}}}
+else if(mode==='kjr'){const pool=KJ.map(k=>{const m=k.ex.match(/^(.*)（(.*)）$/);return m?{w:m[1],r:m[2]}:null}).filter(Boolean);for(const p of shuffle(pool).slice(0,10))qs.push({q:p.w,a:p.r,o:uniqPick(pool,p.r,x=>x.r),s:p.r,cls:'sm'})}
+else if(mode==='kjm'){for(const k of shuffle(KJ).slice(0,10))qs.push({q:k.k,a:k.m,o:uniqPick(KJ,k.m,x=>x.m)})}
+else if(mode==='verb'){const vs=V.filter(v=>v.g);const lab=['第1類','第2類','第3類'];for(const v of shuffle(vs).slice(0,10))qs.push({q:v.j||v.k,sub:v.j?v.k:'',a:lab[v.g-1],o:lab,s:v.k,cls:'sm',fixed:1})}
+return qs;
+}
+let Q=null;
+function renderModes(){$('#pArea').innerHTML=`<p>每回 10 題。建議每天至少做一次假名測驗，直到每次都滿分。</p><div class="modes">${MODES.map(([m,t,d])=>`<button class="mode" data-m="${m}"><b>${t}</b><span>${d}</span><br><span>最佳成績：${S.best[m]!=null?S.best[m]+' / 10':'尚未作答'}</span></button>`).join('')}</div>`}
+function renderQ(){const q=Q.list[Q.i];
+$('#pArea').innerHTML=`<div class="quiz"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><button class="chip" id="qBack">← 返回</button><span>${Q.i+1} / ${Q.list.length}｜答對 ${Q.ok}</span></div><div class="qbar" style="margin-top:10px"><i style="width:${Q.i*10}%"></i></div><div class="qq ${q.cls||''}" lang="ja">${esc(q.q)}</div>${q.sub?`<div class="note" lang="ja">${esc(q.sub)}</div>`:''}${q.s&&Q.mode!=='romaji'&&Q.mode!=='vzj'?`<button class="spk" data-say="${esc(q.s)}">▶ 聽發音</button>`:''}<div class="opts">${q.o.map(o=>`<button class="opt" lang="ja" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div><div id="qNext"></div></div>`;
+}
+$('#pArea').addEventListener('click',e=>{
+const m=e.target.closest('[data-m]');if(m){Q={mode:m.dataset.m,list:makeQ(m.dataset.m),i:0,ok:0,done:false};renderQ();return}
+if(e.target.closest('#qBack')){Q=null;renderModes();return}
+if(e.target.closest('#qAgain')){Q={mode:Q.mode,list:makeQ(Q.mode),i:0,ok:0,done:false};renderQ();return}
+const o=e.target.closest('[data-o]');if(o&&Q&&!Q.done){const q=Q.list[Q.i];Q.done=true;const right=o.dataset.o===q.a;if(right)Q.ok++;
+document.querySelectorAll('.opt').forEach(b=>{if(b.dataset.o===q.a)b.classList.add('right');else if(b===o)b.classList.add('wrong')});
+if(q.s)say(q.s);
+$('#qNext').innerHTML=`<button class="btn" id="qN">${Q.i+1<Q.list.length?'下一題 →':'看成績'}</button>`;$('#qN').focus();return}
+if(e.target.closest('#qN')){Q.i++;Q.done=false;if(Q.i<Q.list.length)renderQ();else{const sc=Q.ok;if(S.best[Q.mode]==null||sc>S.best[Q.mode]){S.best[Q.mode]=sc;save()}
+$('#pArea').innerHTML=`<div class="quiz"><div class="qq">${sc}<span style="font-size:.4em"> / 10</span></div><p>${sc===10?'全對！太棒了 🎉':sc>=7?'很好，再練幾次就能全對。':'別灰心，回去複習一下再來挑戰。'}</p><div style="display:flex;gap:10px;justify-content:center"><button class="btn" id="qAgain">再來一次</button><button class="btn alt" id="qBack">選其他測驗</button></div></div>`}}
+});
+
+/* ---------- HOME ---------- */
+function renderHome(){
+const gd=Object.keys(S.g).length,vk=V.filter(v=>S.v[v.id]).length,kk=Object.keys(S.kj).length;
+const kb=Math.max(S.best.hira||0,0),kab=S.best.kata||0;
+$('#stats').innerHTML=[[gd+' / '+G.length,'文法學會'],[vk+' / '+V.length,'單字記住'],[kk+' / '+KJ.length,'漢字記住'],[(kb*10)+'%','平假名測驗最佳']].map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('');
+const gp=(a,b)=>{let n=0;for(let i=a;i<=b;i++)if(S.g[i])n++;return n/(b-a+1)};
+const steps=[
+['平假名','46 個基本字，從あ行背到わ行','#kana',kb/10],
+['片假名','發音同平假名，寫外來語','#kana',kab/10],
+['濁音、拗音、促音、長音','が、きゃ、っ、ー 等規則','#kana',(S.best.romaji||0)/10],
+['基本句型與指示詞','AはBです、これ・それ、の、か','#grammar',gp(0,6)],
+['形容詞與存在句','い／な形容詞、あります・います','#grammar',gp(7,10)],
+['動詞與助詞','ます形、を・に・で・と・が、～たい','#grammar',gp(11,24)],
+['て形、普通形與其他','～てください、～ています、ない形、た形、比較','#grammar',gp(25,G.length-1)],
+['單字、數字、漢字','800 單字目標、量詞、約 100 漢字','#vocab',Math.min(1,(vk/V.length+kk/KJ.length)/2)]];
+let nextSet=false;
+$('#path').innerHTML=steps.map(([t,d,h,p],i)=>{const done=p>=.999;if(!done&&!nextSet){nextSet=true;$('#goNext').href=h;$('#goNext').textContent=i?'繼續：'+t:'開始第一課'}return `<a class="step${done?' done':''}" href="${h}"><span class="n">${done?'✓':i+1}</span><span><strong>${t}</strong><small>${d}</small></span><span class="bar"><i style="width:${Math.round(p*100)}%"></i></span></a>`}).join('');
+}
+
+/* ---------- router ---------- */
+const VIEWS=['home','kana','grammar','vocab','numbers','kanji','practice'];
+const done={};
+function route(){let v=location.hash.slice(1);if(!VIEWS.includes(v))v='home';
+document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));
+if(v==='home')renderHome();
+if(v==='kana'&&!done.kana){renderKana();done.kana=1}
+if(v==='grammar'&&!done.g){renderGrammar();done.g=1}
+if(v==='vocab'&&!done.v){renderVocab();done.v=1}
+if(v==='numbers'&&!done.n){renderNumbers();done.n=1}
+if(v==='kanji'){renderKanji()}
+if(v==='practice'&&!Q)renderModes();
+window.scrollTo(0,0);closeModal();}
+window.addEventListener('hashchange',route);route();
+
+/* ---------- PWA (works when hosted on its own site) ---------- */
+try{if('serviceWorker' in navigator&&window.top===window&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+}
+</script>
+</body>
+</html>
